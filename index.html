@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Nusantara Jaya | Kemewahan Warisan Budaya di Jantung Khatulistiwa</title>
+    
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration & Nusantara Heritage Color Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jati: {
+                            DEFAULT: '#2C1A11',
+                            light: '#42291C',
+                            dark: '#1D100A'
+                        },
+                        prada: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E6C86E',
+                            dark: '#B28F22'
+                        },
+                        sogan: {
+                            DEFAULT: '#8B3A2B',
+                            light: '#A84B3A',
+                            dark: '#69291D'
+                        },
+                        tenun: {
+                            DEFAULT: '#F9F5EE',
+                            dark: '#EFE8DC',
+                            border: '#E2D6C3'
+                        },
+                        zamrud: {
+                            DEFAULT: '#1E463A',
+                            light: '#2B6151',
+                            dark: '#132E26'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        garamond: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'heritage': '0 20px 40px -15px rgba(44, 26, 17, 0.15)',
+                        'gold': '0 10px 25px -5px rgba(212, 175, 55, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Batik Kawung Patterns, Ornaments & Subtle Animations -->
+    <style>
+        body {
+            background-color: #F9F5EE;
+            color: #2C1A11;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Batik Kawung SVG Background Pattern */
+        .bg-batik-kawung {
+            background-color: #F9F5EE;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.75' stroke-opacity='0.14'%3E%3Cpath d='M30 0C30 16.5685 16.5685 30 0 30C16.5685 30 30 43.4315 30 60C30 43.4315 43.4315 30 60 30C43.4315 30 30 16.5685 30 0Z'/%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='60' cy='0' r='3'/%3E%3Ccircle cx='0' cy='60' r='3'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Dark Teak Batik Pattern */
+        .bg-batik-jati {
+            background-color: #2C1A11;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8' stroke-opacity='0.09'%3E%3Cpath d='M40 0C40 22.0914 22.0914 40 0 40C22.0914 40 40 57.9086 40 80C40 57.9086 57.9086 40 80 40C57.9086 40 40 22.0914 40 0Z'/%3E%3Cpath d='M0 0L80 80M80 0L0 80' stroke-dasharray='2 6'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2C1A11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 9999px;
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3DC92 0%, #D4AF37 50%, #AA8418 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Dark Teak */
+        .glass-jati {
+            background: rgba(44, 26, 17, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Smooth Modal Transition */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-panel {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-jati bg-tenun selection:bg-prada selection:text-jati">
+
+    <!-- ==================== HEADER / STICKY NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-jati/95 backdrop-blur-md border-b border-prada/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                
+                <!-- Custom Iconic Nusantara SVG Logo + Brand -->
+                <a href="#beranda" class="flex items-center gap-3.5 group focus:outline-none">
+                    <!-- Custom Vector Logo: Gunungan Wayang + Motif Kawung/Parang + Ukiran Jepara/Bali -->
+                    <div class="w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 transition-transform duration-500 group-hover:scale-105">
+                        <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_4px_10px_rgba(212,175,55,0.3)]">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="15" y1="5" x2="105" y2="135" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F6E299"/>
+                                    <stop offset="45%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#9B7514"/>
+                                </linearGradient>
+                                <linearGradient id="teakGrad" x1="60" y1="10" x2="60" y2="130" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#4A2C1D"/>
+                                    <stop offset="100%" stop-color="#22130B"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Gunungan Silhouette (Siluet Gunungan Wayang Agung) -->
+                            <path d="M60 4C60 4 98 42 106 86C110 108 98 124 88 128H32C22 124 10 108 14 86C22 42 60 4 60 4Z" fill="url(#teakGrad)" stroke="url(#goldGrad)" stroke-width="3.2"/>
+                            <!-- Inner Filigree Frame (Bingkai Ukiran Bali & Jepara) -->
+                            <path d="M60 13C60 13 91 46 98 85C101 103 91 116 83 120H37C29 116 19 103 22 85C29 46 60 13 60 13Z" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <!-- Sulur Ukiran Jepara Kiri & Kanan -->
+                            <path d="M27 104C22 96 26 86 34 88C39 89 40 95 36 98" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M93 104C98 96 94 86 86 88C81 89 80 95 84 98" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Pohon Hayat / Kalpataru Trunk & Canopy -->
+                            <path d="M60 118V42" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M60 55C48 48 42 38 48 30C53 24 60 32 60 32C60 32 67 24 72 30C78 38 72 48 60 55Z" fill="url(#goldGrad)" fill-opacity="0.25" stroke="url(#goldGrad)" stroke-width="1.6"/>
+                            <!-- Motif Batik Kawung di Jantung Gunungan -->
+                            <g transform="translate(60, 74)">
+                                <path d="M0 -16C5 -16 8 -8 0 0C-8 -8 -5 -16 0 -16Z" fill="url(#goldGrad)"/>
+                                <path d="M0 16C5 16 8 8 0 0C-8 8 -5 16 0 16Z" fill="url(#goldGrad)"/>
+                                <path d="M-16 0C-16 -5 -8 -8 0 0C-8 8 -16 5 -16 0Z" fill="url(#goldGrad)"/>
+                                <path d="M16 0C16 -5 8 -8 0 0C8 8 16 5 16 0Z" fill="url(#goldGrad)"/>
+                                <circle cx="0" cy="0" r="3" fill="#2C1A11" stroke="#F6E299" stroke-width="1"/>
+                            </g>
+                            <!-- Motif Parang Rusak Base Waves (Gelombang Parang) -->
+                            <path d="M35 112L47 104M47 112L59 104M61 112L73 104M73 112L85 104" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Umpak / Alas Candi -->
+                            <rect x="28" y="128" width="64" height="5" rx="2.5" fill="url(#goldGrad)"/>
+                            <rect x="36" y="134" width="48" height="3.5" rx="1.75" fill="url(#goldGrad)" fill-opacity="0.75"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-lg sm:text-xl lg:text-2xl font-bold tracking-wider text-gold-gradient leading-tight">
+                            HOTEL NUSANTARA JAYA
+                        </span>
+                        <span class="block text-[10px] sm:text-xs tracking-[0.26em] uppercase text-tenun/80 font-medium mt-0.5">
+                            Heritage Luxury Resort
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center space-x-7 text-sm font-medium text-tenun/90">
+                    <a href="#beranda" class="hover:text-prada transition-colors py-2">Beranda</a>
+                    <a href="#tentang" class="hover:text-prada transition-colors py-2">Tentang Kami</a>
+                    <a href="#kamar" class="hover:text-prada transition-colors py-2">Kamar &amp; Suite</a>
+                    <a href="#spesifikasi" class="hover:text-prada transition-colors py-2">Spesifikasi &amp; Fasilitas</a>
+                    <a href="#kuliner" class="hover:text-prada transition-colors py-2">Kuliner Nusantara</a>
+                    <a href="#galeri" class="hover:text-prada transition-colors py-2">Galeri</a>
+                    <a href="#reservasi" class="hover:text-prada transition-colors py-2">Reservasi</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-prada via-prada-light to-prada text-jati font-semibold text-sm shadow-gold hover:brightness-105 active:scale-95 transition-all cursor-pointer">
+                        <span>Pesan Sekarang</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl border border-prada/30 text-prada hover:bg-prada/10 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-jati-dark border-t border-prada/20 px-4 pt-3 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Beranda</a>
+            <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Tentang Kami</a>
+            <a href="#kamar" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Kamar &amp; Suite</a>
+            <a href="#spesifikasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Spesifikasi &amp; Fasilitas</a>
+            <a href="#kuliner" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Kuliner Nusantara</a>
+            <a href="#galeri" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Galeri</a>
+            <a href="#reservasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-tenun hover:bg-jati-light hover:text-prada transition-colors">Reservasi</a>
+            <div class="pt-2 px-2">
+                <button onclick="openBookingModal()" class="w-full py-3 rounded-full bg-prada text-jati font-bold text-sm shadow-gold">
+                    Pesan Sekarang
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-screen flex flex-col justify-between pt-28 pb-12 lg:pt-36 lg:pb-16 overflow-hidden bg-jati-dark">
+        <!-- Background Image: Luxury Tropical Joglo Resort Architecture -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/2C1A11/D4AF37?text=Hotel+Nusantara+Jaya+Resort'"
+                alt="Arsitektur Resor Mewah Hotel Nusantara Jaya" 
+                class="w-full h-full object-cover object-center scale-105 opacity-55"
+            >
+            <!-- Rich Nusantara Warm Teak & Emerald Gradient Overlays -->
+            <div class="absolute inset-0 bg-gradient-to-b from-jati-dark/85 via-jati/65 to-jati-dark/95"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-jati-dark/80 via-transparent to-zamrud-dark/50"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto text-center">
+            <!-- Heritage Star Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-jati/80 border border-prada/40 text-prada text-xs sm:text-sm tracking-widest uppercase mb-6 shadow-lg">
+                <span>★★★★★</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-prada"></span>
+                <span>Five-Star Heritage Resort • Yogyakarta &amp; Nusantara</span>
+            </div>
+
+            <!-- Main Poetic Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-tenun leading-[1.12] max-w-5xl mx-auto drop-shadow-md">
+                Kemewahan Warisan Budaya di <span class="italic font-garamond text-gold-gradient">Jantung Khatulistiwa</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg md:text-xl text-tenun/85 max-w-2xl mx-auto font-light leading-relaxed">
+                Menyatukan keagungan arsitektur Pendopo Joglo kayu ulin berusia ratusan tahun dengan pelayanan keraton berkelas dunia di tengah asrinya taman tropis Nusantara.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#kamar" class="px-7 py-3.5 rounded-full bg-prada text-jati font-semibold text-sm sm:text-base hover:bg-prada-light transition-all shadow-gold">
+                    Jelajahi Kamar &amp; Vila
+                </a>
+                <a href="#tentang" class="px-7 py-3.5 rounded-full bg-jati/70 text-tenun border border-prada/50 font-medium text-sm sm:text-base hover:bg-prada/15 transition-all">
+                    Filosofi Budaya Kami
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Availability Search Bar Widget -->
+        <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-12">
+            <div class="glass-jati border border-prada/40 rounded-3xl p-5 sm:p-7 shadow-2xl">
+                <div class="flex items-center justify-between mb-4 border-b border-prada/20 pb-3">
+                    <span class="text-xs uppercase tracking-[0.2em] text-prada font-semibold flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        Reservasi Cepat &amp; Cek Ketersediaan
+                    </span>
+                    <span class="hidden sm:inline text-xs text-tenun/70">Jaminan Harga Terbaik Langsung dari Resor</span>
+                </div>
+
+                <form id="quick-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                    <!-- Check-in -->
+                    <div>
+                        <label for="qs-checkin" class="block text-xs font-medium text-prada-light uppercase tracking-wider mb-1.5">Tanggal Check-in</label>
+                        <input type="date" id="qs-checkin" required class="w-full px-3.5 py-2.5 rounded-xl bg-jati-dark/90 border border-prada/30 text-tenun text-sm focus:outline-none focus:border-prada">
+                    </div>
+
+                    <!-- Check-out -->
+                    <div>
+                        <label for="qs-checkout" class="block text-xs font-medium text-prada-light uppercase tracking-wider mb-1.5">Tanggal Check-out</label>
+                        <input type="date" id="qs-checkout" required class="w-full px-3.5 py-2.5 rounded-xl bg-jati-dark/90 border border-prada/30 text-tenun text-sm focus:outline-none focus:border-prada">
+                    </div>
+
+                    <!-- Jumlah Tamu -->
+                    <div>
+                        <label for="qs-guests" class="block text-xs font-medium text-prada-light uppercase tracking-wider mb-1.5">Jumlah Tamu</label>
+                        <select id="qs-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-jati-dark/90 border border-prada/30 text-tenun text-sm focus:outline-none focus:border-prada">
+                            <option value="2 Dewasa">2 Dewasa</option>
+                            <option value="2 Dewasa, 1 Anak">2 Dewasa, 1 Anak</option>
+                            <option value="2 Dewasa, 2 Anak">2 Dewasa, 2 Anak</option>
+                            <option value="4 Dewasa (Keluarga)">4 Dewasa (Keluarga)</opt
